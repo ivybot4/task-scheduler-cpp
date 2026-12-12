@@ -53,10 +53,13 @@ std::vector<std::string> TaskGraph::execution_order() const {
         }
     }
 
-    // A task in a cycle never reaches zero remaining dependencies,
-    // so it never enters the order.
-    if (order.size() != tasks_.size()) {
-        throw std::runtime_error("the task dependencies contain a cycle");
+    // A task that depends on itself is a cycle.
+    for (const auto& [id, task] : tasks_) {
+        for (const auto& dependency : task.dependencies) {
+            if (dependency == id) {
+                throw std::runtime_error("the task dependencies contain a cycle");
+            }
+        }
     }
     return order;
 }
