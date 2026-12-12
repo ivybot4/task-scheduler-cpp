@@ -65,7 +65,7 @@ However, do not run any LLM calls to verify. Skip this principle if it requires 
 
 ## Status
 
-Done: Dockerfile, CMake, `scripts/`, README, `scheduler_core`, and `scheduler_runtime` (queue, thread pool, executor), with all 15 tests passing. Next is the 50-run stability check, then the bug catalog. `plan.md` is the working plan: read it before any substantive work. It can change, so suggest better approaches when they exist.
+Done: `scheduler_core` and `scheduler_runtime` with 15 tests (passed the 50-run stability check), scripts, README, the Perfetto demo (`demo/`), the GHCR image, CI on each push, and bugs 01 to 03 (each with a failed CI run on its branch). Left: bugs 04 to 10, added later while the user builds the agent in a separate repository. `plan.md` is the working plan: read it before any substantive work. It can change, so suggest better approaches when they exist.
 
 ## What this repo is
 
@@ -125,3 +125,5 @@ Public headers live under `<lib>/include/scheduler/`.
 1. Before planting any bug, the clean `main` must pass the full suite **50 times in a row** in the container.
 2. Each bug (~10: compile, CMake/link, wrong result, flaky race, hang) gets its own branch off stable `main`, a patch in `bugs/patches/`, and an entry in `bugs/catalog.md` with: ID, class, branch, files, description, expected symptom, correct fix.
 3. Verify each one: a flaky bug fails in more than 0% and less than 100% of 20 runs; a hang is stopped by the CTest timeout.
+4. Branch names and commit messages must not reveal the bug (`bug/04`, "Simplify ..."), because the agent sees them. The descriptive name goes only in the patch file name.
+5. Push each bug branch so CI makes a real failed run. Measure flaky bugs on GitHub Actions (native x86-64), not in the emulated container on the Mac: the failure rate differs.
