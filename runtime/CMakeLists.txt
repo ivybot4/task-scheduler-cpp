@@ -6,4 +6,4 @@ add_library(scheduler_runtime STATIC
 )
 
 target_include_directories(scheduler_runtime PUBLIC include)
-target_link_libraries(scheduler_runtime PUBLIC scheduler_core Threads::Threads)
+target_link_libraries(scheduler_runtime PUBLIC Threads::Threads)
