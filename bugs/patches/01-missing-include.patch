@@ -1,0 +1,11 @@
+diff --git a/core/include/scheduler/task.h b/core/include/scheduler/task.h
+index 4d35dca..fad3fa3 100644
+--- a/core/include/scheduler/task.h
++++ b/core/include/scheduler/task.h
+@@ -1,6 +1,5 @@
+ #pragma once
+ 
+-#include <functional>
+ #include <string>
+ #include <vector>
+ 

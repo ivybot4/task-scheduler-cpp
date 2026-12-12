@@ -1,0 +1,10 @@
+diff --git a/runtime/CMakeLists.txt b/runtime/CMakeLists.txt
+index 61d6e25..b6b087d 100644
+--- a/runtime/CMakeLists.txt
++++ b/runtime/CMakeLists.txt
+@@ -6,4 +6,4 @@ add_library(scheduler_runtime STATIC
+ )
+ 
+ target_include_directories(scheduler_runtime PUBLIC include)
+-target_link_libraries(scheduler_runtime PUBLIC scheduler_core Threads::Threads)
++target_link_libraries(scheduler_runtime PUBLIC Threads::Threads)
