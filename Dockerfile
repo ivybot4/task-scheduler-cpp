@@ -1,4 +1,6 @@
-FROM --platform=linux/amd64 ubuntu:24.04
+# Build for x86-64 on every host:
+#   docker build --platform linux/amd64 -t task-scheduler-env:1 .
+FROM ubuntu:24.04
 
 ARG DEBIAN_FRONTEND=noninteractive
 

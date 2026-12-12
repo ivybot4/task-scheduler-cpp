@@ -30,8 +30,8 @@ Build a small, correct, and stable task scheduler in C++ with CMake and GoogleTe
 
 ## Technology
 
-- C++17 or C++20
-- CMake and Ninja
+- C++17
+- CMake and Ninja, Debug build type (keep it fixed: it changes thread timing, so it changes the failure rate of the flaky bugs)
 - GoogleTest, installed in the Docker image (CMake must not download it, because the agent sandbox has no network access)
 - Compiler warnings: `-Wall -Wextra`
 
@@ -90,7 +90,7 @@ Two library targets are necessary. They make linker and CMake configuration bugs
 ### Task graph (core)
 
 - Add a task. Reject a duplicate ID.
-- Reject a dependency on an unknown ID.
+- Reject a dependency on an unknown ID. Check this when the execution order is calculated, not when a task is added. If add task rejects it, a cycle cannot occur.
 - Detect a cycle.
 - Calculate the execution order: a dependency always comes before the task that needs it.
 - When two tasks are ready at the same time, the task with the lower ID comes first. This makes the order deterministic.
@@ -117,7 +117,7 @@ Two library targets are necessary. They make linker and CMake configuration bugs
 
 ## Tests
 
-Set a CTest timeout of about 10 seconds on each test. Without a timeout, a deadlock bug stops the evaluation run.
+Set a CTest timeout of about 10 seconds on each test. Without a timeout, a deadlock bug stops the evaluation run. Register the tests with `gtest_discover_tests`, so that the filter and the timeout apply to each test.
 
 ### Core tests
 
@@ -145,8 +145,11 @@ The stress test is important. A race condition bug fails some runs but not all r
 
 ### Dockerfile
 
-- An Ubuntu LTS base image
+- An Ubuntu LTS base image (24.04), for linux/amd64
 - A C++ compiler, CMake, Ninja, GoogleTest, and git
+- Set the platform in the build command, not in the `FROM` line: `docker build --platform linux/amd64 -t task-scheduler-env:1 .`
+
+The scripts run inside the container.
 
 ### scripts/build.sh
 
@@ -197,13 +200,13 @@ Make each bug on its own branch from the stable main branch. Save each bug as a 
 
 ## Order of work
 
-1. Create the repository, the Dockerfile, and the top-level CMake file.
-2. Build `scheduler_core` and its tests.
-3. Build the queue, the thread pool, and the executor, with their tests.
-4. Write the two scripts and set the CTest timeouts.
+1. Create the repository, the Dockerfile, and the top-level CMake file. (Done)
+2. Write the two scripts. (Done)
+3. Build `scheduler_core` and its tests, with the CTest timeouts. (Done)
+4. Build the queue, the thread pool, and the executor, with their tests.
 5. Do the stability check.
 6. Make, check, and record the bugs.
-7. Write a short README.
+7. Write a short README. (Done)
 
 ## Done when
 

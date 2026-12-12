@@ -65,7 +65,7 @@ However, do not run any LLM calls to verify. Skip this principle if it requires 
 
 ## Status
 
-Pre-implementation. `plan.md` is the spec: read it before any substantive work. The only code so far is `hi.cpp`, a scratch hello-world that is not part of the project. Not yet a git repository.
+Done: Dockerfile, CMake, `scripts/`, README, and `scheduler_core` with its 8 tests (all pass). Next is `scheduler_runtime` (queue, thread pool, executor) and its tests, then the 50-run stability check and the bug catalog. `plan.md` is the working plan: read it before any substantive work. It can change, so suggest better approaches when they exist.
 
 ## What this repo is
 
@@ -77,22 +77,34 @@ A deliberately small C++ task scheduler that serves as the **development test be
 - **Never change tests to make a bug pass.** The tests define correct behavior.
 - Keep the code simple. Out of scope: priorities, cancellation, retries, per-task timeouts, caching, a CLI.
 - GoogleTest comes from the Docker image via `find_package`. **CMake must not download anything** (no `FetchContent`): the agent sandbox has no network.
-- Compile with `-Wall -Wextra`, C++17 or C++20.
+- C++17 (`CMAKE_CXX_STANDARD_REQUIRED`, no GNU extensions) and `-Wall -Wextra`, set once in the top-level `CMakeLists.txt`.
 
 ## Commands
 
-The build runs in Docker (Ubuntu LTS, CMake + Ninja). The scripts are planned and do not exist yet:
+All builds and tests run in the Docker image `task-scheduler-env:1` (Ubuntu 24.04, **linux/amd64**, GCC 13.3, CMake 3.28, Ninja, GoogleTest 1.14). The host is an arm64 Mac, so amd64 runs emulated.
 
 ```bash
-scripts/build.sh            # configure + build; has a clean-build option
-scripts/test.sh             # ctest --output-on-failure
-scripts/test.sh <filter>    # single test / subset (ctest -R <filter>)
-scripts/test.sh <filter> N  # flakiness hunt (ctest --repeat until-fail:N)
+# Build the image. Set the platform here, not in the Dockerfile's FROM line:
+# a constant FROM --platform makes an image labeled arm64 that holds amd64 binaries.
+docker build --platform linux/amd64 -t task-scheduler-env:1 .
 ```
 
-Every test must have a CTest `TIMEOUT` of about 10 s, so a deadlock bug fails instead of hanging the evaluation run.
+The scripts run **inside** the container (they call `cmake`/`ctest` directly; the agent sandbox has no Docker). From the Mac, prefix each one with `docker run --rm --platform linux/amd64 -v "$PWD":/workspace task-scheduler-env:1`.
 
-Quick scratch builds on the macOS host: `clang++ file.cpp -o file && ./file` (use `clang++`, not `clang`, which does not link libc++).
+```bash
+scripts/build.sh            # configure (Ninja) + build into build/
+scripts/build.sh --clean    # delete build/ first
+scripts/test.sh             # ctest --output-on-failure
+scripts/test.sh <filter>    # single test / subset (ctest -R <filter>)
+scripts/test.sh "" 50       # flakiness hunt over all tests (--repeat until-fail:50)
+scripts/test.sh <filter> 50 # flakiness hunt over matching tests
+```
+
+`test.sh` uses `--no-tests=error`, so zero matching tests is a failure (exit 8), not a pass.
+
+Every test must have a CTest `TIMEOUT` of about 10 s, set in CMake, so a deadlock bug fails instead of hanging the evaluation run. Register GoogleTest cases with `gtest_discover_tests`, not one `add_test`, so `-R` and the timeout apply to each test.
+
+`build.sh` always builds with `CMAKE_BUILD_TYPE=Debug` (`-g`, no optimization). Keep it fixed: the build type changes thread timing, so it changes the failure rate of the flaky bugs.
 
 ## Architecture
 
