@@ -1,0 +1,20 @@
+name: CI
+
+on:
+  push:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    container:
+      # task-scheduler-env:1, pinned by digest.
+      image: ghcr.io/ivybot4/task-scheduler-env@sha256:e86bb4300d25701594a28b9d98d693dd153fb99033d87d9d7ed275ba43d0296c
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build
+        run: scripts/build.sh
+
+      - name: Test
+        run: scripts/test.sh

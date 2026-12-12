@@ -83,6 +83,8 @@ A deliberately small C++ task scheduler that serves as the **development test be
 
 All builds and tests run in the Docker image `task-scheduler-env:1` (Ubuntu 24.04, **linux/amd64**, GCC 13.3, CMake 3.28, Ninja, GoogleTest 1.14). The host is an arm64 Mac, so amd64 runs emulated.
 
+The image is published (public) as `ghcr.io/ivybot4/task-scheduler-env:1`, digest `sha256:e86bb4300d25701594a28b9d98d693dd153fb99033d87d9d7ed275ba43d0296c`. CI (`.github/workflows/ci.yml`) pulls it by this digest. If the Dockerfile changes, build and push a new tag (`:2`), then update the digest in the workflow and here.
+
 ```bash
 # Build the image. Set the platform here, not in the Dockerfile's FROM line:
 # a constant FROM --platform makes an image labeled arm64 that holds amd64 binaries.
