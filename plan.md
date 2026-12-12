@@ -99,7 +99,7 @@ Two library targets are necessary. They make linker and CMake configuration bugs
 
 - A template class, header only
 - Push, blocking pop, and close
-- After close, a blocking pop returns with no item. It must not wait forever.
+- After close, a blocking pop returns the remaining items first, then returns with no item. It must not wait forever.
 
 ### Thread pool (runtime)
 
@@ -203,7 +203,7 @@ Make each bug on its own branch from the stable main branch. Save each bug as a 
 1. Create the repository, the Dockerfile, and the top-level CMake file. (Done)
 2. Write the two scripts. (Done)
 3. Build `scheduler_core` and its tests, with the CTest timeouts. (Done)
-4. Build the queue, the thread pool, and the executor, with their tests.
+4. Build the queue, the thread pool, and the executor, with their tests. (Done)
 5. Do the stability check.
 6. Make, check, and record the bugs.
 7. Write a short README. (Done)

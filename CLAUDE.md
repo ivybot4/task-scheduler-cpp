@@ -65,7 +65,7 @@ However, do not run any LLM calls to verify. Skip this principle if it requires 
 
 ## Status
 
-Done: Dockerfile, CMake, `scripts/`, README, and `scheduler_core` with its 8 tests (all pass). Next is `scheduler_runtime` (queue, thread pool, executor) and its tests, then the 50-run stability check and the bug catalog. `plan.md` is the working plan: read it before any substantive work. It can change, so suggest better approaches when they exist.
+Done: Dockerfile, CMake, `scripts/`, README, `scheduler_core`, and `scheduler_runtime` (queue, thread pool, executor), with all 15 tests passing. Next is the 50-run stability check, then the bug catalog. `plan.md` is the working plan: read it before any substantive work. It can change, so suggest better approaches when they exist.
 
 ## What this repo is
 
@@ -105,6 +105,8 @@ scripts/test.sh <filter> 50 # flakiness hunt over matching tests
 Every test must have a CTest `TIMEOUT` of about 10 s, set in CMake, so a deadlock bug fails instead of hanging the evaluation run. Register GoogleTest cases with `gtest_discover_tests`, not one `add_test`, so `-R` and the timeout apply to each test.
 
 `build.sh` always builds with `CMAKE_BUILD_TYPE=Debug` (`-g`, no optimization). Keep it fixed: the build type changes thread timing, so it changes the failure rate of the flaky bugs.
+
+ThreadSanitizer does not work in the amd64 container on the Mac (emulation gives "unexpected memory mapping"). It works on a real x86-64 host.
 
 ## Architecture
 
