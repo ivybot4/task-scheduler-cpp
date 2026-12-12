@@ -24,6 +24,9 @@ CMakeFiles/
 *.orig
 *.rej
 
+# Demo output
+trace.json
+
 # macOS
 .DS_Store
 
