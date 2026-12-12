@@ -8,8 +8,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     container:
-      # task-scheduler-env:1, pinned by digest.
-      image: ghcr.io/ivybot4/task-scheduler-env@sha256:e86bb4300d25701594a28b9d98d693dd153fb99033d87d9d7ed275ba43d0296c
+      # task-scheduler-env:2, pinned by digest.
+      image: ghcr.io/ivybot4/task-scheduler-env@sha256:bd35347a15abf272b09d11891931cc86f73fa716ee86f6b760a6c04c6b613c91
     steps:
       - uses: actions/checkout@v7
 

@@ -147,8 +147,8 @@ The stress test is important. A race condition bug fails some runs but not all r
 
 - An Ubuntu LTS base image (24.04), for linux/amd64
 - A C++ compiler, CMake, Ninja, GoogleTest, and git
-- Set the platform in the build command, not in the `FROM` line: `docker build --platform linux/amd64 -t task-scheduler-env:1 .`
-- Published to GHCR (public) as `ghcr.io/ivybot4/task-scheduler-env:1`, digest `sha256:e86bb4300d25701594a28b9d98d693dd153fb99033d87d9d7ed275ba43d0296c`. CI pulls the image by this digest.
+- Set the platform in the build command, not in the `FROM` line: `docker build --platform linux/amd64 -t task-scheduler-env:2 .`
+- Published to GHCR (public) as `ghcr.io/ivybot4/task-scheduler-env:2`, digest `sha256:bd35347a15abf272b09d11891931cc86f73fa716ee86f6b760a6c04c6b613c91`. CI pulls the image by this digest.
 
 The scripts run inside the container.
 
